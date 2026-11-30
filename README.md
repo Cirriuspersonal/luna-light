@@ -8,7 +8,8 @@ A GitHub Pages site is public the moment it is pushed, and the City bars adverti
 
 ## License-day checklist
 1. Replace every `[[...]]` placeholder (`grep -rn "\[\[" .`): license numbers, email, photos, bedroom table, confirmed facts.
-2. Drop real photos into `img/` (Dec 18 shoot) and swap the `.ph` placeholder tiles for `<img>` tags.
+2. Hero is an interim Unsplash photo (Marathon palms at sunset, Vincent Etter, https://unsplash.com/photos/YvDNzZBWe08, Unsplash License) HOTLINKED in styles.css. Before launch: download it into img/ (with Chad's OK) or swap in the Dec 18 photo.
+3. Drop real photos into `img/` (Dec 18 shoot) and swap the `.ph` placeholder tiles for `<img>` tags.
 3. Paste the Hospitable Direct widget snippet into `#book` (property id from Hospitable).
 4. Remove the `.preview-flag` banner from both pages.
 5. robots.txt: switch to `Allow: /` (see its comments). Add `CNAME` with `lunalightkeys.com`.
