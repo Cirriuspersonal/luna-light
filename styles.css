@@ -58,7 +58,7 @@ section.wrap { padding: 96px 28px; }
 .hero { position: relative; min-height: 82vh; display: flex; align-items: center; padding: 0; color: #fff;
   background:
     radial-gradient(ellipse at center, rgba(20,26,34,.55) 0%, rgba(20,26,34,.42) 60%, rgba(20,26,34,.3) 100%),
-    url("img/hero-pool.jpg") center 60% / cover no-repeat,
+    url("img/hero-pool.jpg") center 40% / cover no-repeat,
     linear-gradient(180deg, #4a5a6e 0%, #8a7f86 45%, #d69a74 75%, #efc79c 100%);
   /* Hero: Michel Lopez photo, licensed 2026-12-02 for Luna Light marketing. */
  }
