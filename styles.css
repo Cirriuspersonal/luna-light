@@ -180,3 +180,5 @@ section.wrap { padding: 96px 28px; }
 .contact-form button { justify-self: center; cursor: pointer; min-width: 200px; }
 .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 section[id] { scroll-margin-top: 96px; }
+.form-status { text-align: center; color: var(--slate); margin: 0; min-height: 1.2em; }
+.contact-form button[disabled] { opacity: .7; cursor: wait; }
