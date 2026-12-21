@@ -22,35 +22,244 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "VacationRental",
-  "name": "Luna Light",
-  "description": "A 2023 canal-front vacation home in Coco Plum, Marathon, Florida Keys. Four bedroom suites, each with its own full bathroom, plus a half bath. Heated in-ground pool and a 60 foot composite dock. Sleeps up to 10. Seven-night minimum stay.",
-  "url": "https://lunalightkeys.com/",
-  "image": ["https://lunalightkeys.com/img/og-luna-light.jpg"],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Marathon",
-    "addressRegion": "FL",
-    "postalCode": "33050",
-    "addressCountry": "US"
-  },
-  "containsPlace": {
-    "@type": "Accommodation",
-    "additionalType": "EntirePlace",
-    "numberOfBedrooms": 4,
-    "numberOfBathroomsTotal": 4.5,
-    "floorSize": {"@type": "QuantitativeValue", "value": 2040, "unitCode": "FTK"},
-    "occupancy": {"@type": "QuantitativeValue", "maxValue": 10},
-    "amenityFeature": [
-      {"@type": "LocationFeatureSpecification", "name": "Heated pool", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Private dock", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Canal front", "value": true}
-    ]
-  },
-  "checkinTime": "16:00",
-  "checkoutTime": "10:00"
+  "@graph": [
+    {
+      "@type": "VacationRental",
+      "@id": "https://lunalightkeys.com/#rental",
+      "name": "Luna Light",
+      "identifier": "luna-light-229",
+      "additionalType": "House",
+      "description": "A 2023 canal-front vacation home in Coco Plum, Marathon, Florida Keys. Four bedroom suites, each with its own full bathroom, plus a half bath. Heated in-ground pool and a 60 foot composite dock. Sleeps up to 10. Seven-night minimum stay.",
+      "url": "https://lunalightkeys.com/",
+      "image": [
+        "https://lunalightkeys.com/img/og-luna-light.jpg",
+        "https://lunalightkeys.com/img/hero-pool.jpg",
+        "https://lunalightkeys.com/img/pool.jpg",
+        "https://lunalightkeys.com/img/g-house-lawn.jpg",
+        "https://lunalightkeys.com/img/g-from-dock.jpg",
+        "https://lunalightkeys.com/img/dock-walk.jpg",
+        "https://lunalightkeys.com/img/canal.jpg",
+        "https://lunalightkeys.com/img/living-room.jpg",
+        "https://lunalightkeys.com/img/kitchen.jpg",
+        "https://lunalightkeys.com/img/bedroom-1.jpg",
+        "https://lunalightkeys.com/img/bedroom-2.jpg",
+        "https://lunalightkeys.com/img/bedroom-3.jpg",
+        "https://lunalightkeys.com/img/bathroom.jpg",
+        "https://lunalightkeys.com/img/g-covered-dining.jpg"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "Luna Light"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Marathon",
+        "addressRegion": "FL",
+        "postalCode": "33050",
+        "addressCountry": "US"
+      },
+      "latitude": 24.727,
+      "longitude": -81.014,
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 24.727,
+        "longitude": -81.014
+      },
+      "sameAs": [
+        "https://www.airbnb.com/rooms/1835744207454700934",
+        "https://www.vrbo.com/5601136"
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "checkinTime": "16:00:00",
+      "checkoutTime": "10:00:00",
+      "petsAllowed": false,
+      "containsPlace": {
+        "@type": "Accommodation",
+        "additionalType": "EntirePlace",
+        "numberOfBedrooms": 4,
+        "numberOfBathroomsTotal": 4.5,
+        "numberOfFullBathrooms": 4,
+        "numberOfPartialBathrooms": 1,
+        "bed": [
+          {
+            "@type": "BedDetails",
+            "numberOfBeds": 2,
+            "typeOfBed": "King"
+          },
+          {
+            "@type": "BedDetails",
+            "numberOfBeds": 4,
+            "typeOfBed": "Queen"
+          }
+        ],
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": 2040,
+          "unitCode": "FTK"
+        },
+        "occupancy": {
+          "@type": "QuantitativeValue",
+          "value": 10,
+          "maxValue": 10
+        },
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "pool",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Heated pool",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Private dock (60 ft)",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Canal front",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "ac",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "wifiAvailable",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "kitchen",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "outdoorGrill",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "washerDryer",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Dishwasher",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Covered outdoor kitchen",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "selfCheckinCheckout",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Free parking for 4 cars",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "kidFriendly",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lunalightkeys.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the minimum stay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seven nights. The City of Marathon requires it for every vacation rental."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many guests can stay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 10, including children. The City caps occupancy, and we hold to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When are check-in and check-out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check-in from 4:00 PM, check-out by 10:00 AM, with self check-in by keypad. Ask about early arrival or late departure; if no one is arriving that day, we are happy to help."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the pool heated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bring my boat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the 60 foot dock is right behind the house. Send us its length and draft before you book and we will confirm it fits. Overnight stays on boats are not allowed under City rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there security cameras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For security, there are eight cameras outside the home: two at each front corner, one at each back corner, and two in the covered outdoor kitchen by the pool. There are no cameras inside the home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are pets allowed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sorry, no pets. Service animals are always welcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a hurricane comes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If Monroe County orders visitors to leave, you get a refund for the nights you cannot stay. We also recommend travel insurance. Details are in our policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who will I be dealing with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Us, Chad and Barb, the owners, from your first question to checkout, with our local team in Marathon on call."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
+<script src="ga.js?v=20261221"></script>
 </head>
 <body>
 
@@ -72,7 +281,6 @@
 <main id="top">
 
 <section class="hero" aria-label="Luna Light">
-  <!-- Hero: Michel Lopez photo (licensed 2026-12-02, Luna Light marketing only). Swap for a twilight shot after the Dec shoot if we get one. -->
   <div class="hero-copy wrap">
     <h1>Pool. Dock.<br>Sunset. Repeat.</h1>
     <p class="hero-sub">Seven easy days on the water in Marathon.</p>
@@ -106,7 +314,6 @@
   <h2 class="center">Book direct and save 10%</h2>
   <p class="center narrow-p">Booking on this site takes 10% off the nightly rate you would see for the same week on Airbnb or Vrbo. Same house, same calendar, and you deal with us directly.</p>
   <div class="search-bar">
-    <!-- Hospitable Direct widget, Luna Light (site a369c25b, property 2573639). Hospitable keeps it switched off until license day. -->
     <script
       src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
       data-site-uuid="a369c25b-509e-45dd-abfa-7be3519ecf8e"
@@ -123,7 +330,6 @@
   <p class="lead">Fully furnished and built in 2023. Four suites, so two or three families share the house without sharing a bathroom. About 2,040 square feet of living space opens to the pool deck and the canal.</p>
   <p>Two suites have a king bed. Two suites have two queen beds. You also get a full kitchen with a dishwasher, a washer and dryer, air conditioning, Wi-Fi, a grill, a covered outdoor kitchen by the pool and on-site parking for four cars.</p>
 
-  <!-- Photos: Michel Lopez set (2026-12-02). Single-bed photos = deck suites (king). -->
   <div class="cards">
     <figure class="card"><img src="img/living-room.jpg" alt="Living room with a large leather sectional and wall-mounted TV" loading="lazy" width="1400" height="933"><figcaption><strong>Living room</strong><span>Big sectional, room for everyone</span></figcaption></figure>
     <figure class="card"><img src="img/kitchen.jpg" alt="White kitchen with a quartz island and four bar stools" loading="lazy" width="1400" height="933"><figcaption><strong>Kitchen</strong><span>Island seating for four</span></figcaption></figure>
@@ -208,6 +414,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
+      window.llTrack('contact_submit', { method: 'contact_form' });
       fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
         .then(function () { window.location.href = 'thanks.html'; })
         .catch(function () {
