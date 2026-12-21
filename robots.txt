@@ -1,6 +1,3 @@
-# PRE-LAUNCH: block all crawlers. On license day replace with:
-# User-agent: *
-# Allow: /
-# Sitemap: https://lunalightkeys.com/sitemap.xml
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://lunalightkeys.com/sitemap.xml
