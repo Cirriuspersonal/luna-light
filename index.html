@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221">
+<link rel="stylesheet" href="styles.css?v=20261221c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,7 +65,7 @@
   </a>
   <nav class="mast-nav" aria-label="Sections">
     <a class="btn btn-sand" href="#book">Book direct &middot; save 10%</a>
-    <a class="btn btn-outline" href="mailto:host@lunalightkeys.com">Ask us</a>
+    <a class="btn btn-outline" href="#contact">Ask us</a>
   </nav>
 </header>
 
@@ -189,11 +189,28 @@
   <details><summary>Who will I be dealing with?</summary><p>Us, Chad and Barb, the owners, from your first question to checkout, with our local team in Marathon on call.</p></details>
 </section>
 
+<section id="contact" class="contact wrap">
+  <h2 class="center">Ask us anything</h2>
+  <p class="center narrow-p">Questions about dates, the dock, a longer stay or anything else? Send us a note and we will get back to you, usually within a day.</p>
+  <form class="contact-form" action="https://formsubmit.co/chad@cirriussolutions.com" method="POST">
+    <input type="hidden" name="_cc" value="host@lunalightkeys.com">
+    <input type="hidden" name="_subject" value="Luna Light website question">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://lunalightkeys.com/thanks.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Name<input type="text" name="name" required autocomplete="name"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Your question<textarea name="message" rows="5" required></textarea></label>
+    <button type="submit" class="btn btn-sand">Send</button>
+  </form>
+</section>
+
 </main>
 
 <footer class="footer">
   <p class="foot-name">Luna Light</p>
-  <p>Coco Plum, Marathon, Florida · <a href="mailto:host@lunalightkeys.com">host@lunalightkeys.com</a></p>
+  <p>Coco Plum, Marathon, Florida · <a href="#contact">Contact us</a></p>
   <p class="small">City of Marathon Vacation Rental License VACA-26-267 · Florida DBPR License DWE5405776</p>
   <p class="small"><a href="policies.html">House rules and policies</a> · © 2026 Luna Light</p>
 </footer>
