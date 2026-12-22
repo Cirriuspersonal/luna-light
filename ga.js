@@ -1,6 +1,6 @@
 /* Luna Light analytics. GA4 property: set GA_ID below (G-XXXXXXX). Empty = analytics off, no requests made. */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-CYCN994154';
   window.llTrack = function () {};
   if (!GA_ID) return;
   var s = document.createElement('script');
