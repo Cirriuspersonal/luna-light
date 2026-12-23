@@ -280,3 +280,10 @@ main.about { padding: 72px 0 96px; }
 @media (max-width: 860px) { .hero:has(.hero-pause) .hero-copy { padding-top: 32px; padding-bottom: 76px; } }
 @media (max-width: 380px) { .btn { padding-left: 16px; padding-right: 16px; letter-spacing: .06em; max-width: 100%; }  .masthead .mast-nav .btn { padding-left: 10px; padding-right: 10px; } }
 @media (max-width: 340px) { .masthead .logo svg { display: none; } .masthead .logo-name { font-size: .92rem; letter-spacing: .08em; } }
+/* Email in the top bar: full address when it fits, icon only on narrower screens, inside the menu on phones. */
+.mail { display: inline-flex; align-items: center; gap: 9px; margin: 0 auto 0 28px; min-height: 44px; color: #fff; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.mail svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linejoin: round; }
+.mail:hover { color: var(--gold); }
+@media (max-width: 1480px) { .masthead .btn .wide { display: none; } }
+@media (max-width: 1400px) { .mail span { display: none; } .mail { min-width: 44px; justify-content: center; margin-left: 12px; } }
+@media (max-width: 860px) { .mail { display: none; } }

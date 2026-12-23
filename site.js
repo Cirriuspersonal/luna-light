@@ -55,7 +55,7 @@
 // Jump links: the booking calendar loads late and pushes the page down, so hold the target in place until things settle or the visitor moves.
 (function () {
   if (!('ResizeObserver' in window)) return;
-  var ro, timer;
+  var ro, timer, locked = false;
   function release() { if (ro) ro.disconnect(); ro = null; clearTimeout(timer); }
   function hold() {
     release();
@@ -66,8 +66,19 @@
     ro.observe(document.body);
     timer = setTimeout(release, 12000);
   }
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, release, { passive: true }); });
+  ['touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, function () { locked = false; release(); }, { passive: true }); });
+  addEventListener('wheel', function () { if (!locked) release(); }, { passive: true });
+  // Arriving from another page: a trackpad may still be coasting, so ignore the wheel and stay on the target for a moment.
+  function arrive() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), nav = performance.getEntriesByType('navigation')[0];
+    if (!el || (nav && nav.type !== 'navigate')) return;
+    var end = Date.now() + 1800;
+    locked = true; hold();
+    (function tick() {
+      if (locked && Date.now() < end) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); requestAnimationFrame(tick); } else locked = false;
+    })();
+  }
   document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) setTimeout(hold, 0); });
   addEventListener('hashchange', hold);
-  hold();
+  arrive();
 })();
