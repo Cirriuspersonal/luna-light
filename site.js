@@ -16,6 +16,9 @@
     if (window.llTrack) llTrack('offer_view', {});
   }
   addEventListener('scroll', function () { if (scrollY + innerHeight > document.documentElement.scrollHeight * 0.5) show(); }, { passive: true });
+  // Step aside while the contact form is on screen.
+  var contact = document.getElementById('contact');
+  if (contact && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { card.style.visibility = e[e.length - 1].isIntersecting ? 'hidden' : ''; }).observe(contact);
   setTimeout(show, 25000);
   card.querySelector('button').addEventListener('click', finish);
   card.querySelector('a').addEventListener('click', function () { if (window.llTrack) llTrack('offer_click', {}); finish(); });
