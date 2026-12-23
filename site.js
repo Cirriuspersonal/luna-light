@@ -23,3 +23,51 @@
   card.querySelector('button').addEventListener('click', finish);
   card.querySelector('a').addEventListener('click', function () { if (window.llTrack) llTrack('offer_click', {}); finish(); });
 })();
+
+// Home hero: load the other photos after the page is ready, then cycle. Stays still for visitors who ask for less motion or data.
+(function () {
+  var box = document.querySelector('.hero-slides'), btn = document.querySelector('.hero-pause');
+  if (!box || !btn || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  var all = [].slice.call(box.children), i = 0, timer;
+  function next() {
+    var n = (i + 1) % all.length;
+    all.forEach(function (s) { s.classList.remove('out'); });
+    all[i].classList.replace('on', 'out'); all[n].classList.add('on'); i = n;
+  }
+  function play() { clearInterval(timer); timer = setInterval(next, 7000); }
+  function start() {
+    Promise.all(all.map(function (s) {
+      if (s.dataset.src) s.src = s.dataset.src;
+      return s.decode().then(function () { return s; }, function () { s.remove(); });
+    })).then(function (ok) {
+      all = ok.filter(Boolean); if (all.length < 2) return;
+      box.classList.add('go'); btn.hidden = false; play();
+    });
+  }
+  btn.addEventListener('click', function () {
+    var p = box.classList.toggle('paused'); btn.classList.toggle('is-paused', p);
+    btn.setAttribute('aria-label', p ? 'Play the moving photos' : 'Pause the moving photos');
+    if (p) clearInterval(timer); else play();
+  });
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+})();
+
+// Jump links: the booking calendar loads late and pushes the page down, so hold the target in place until things settle or the visitor moves.
+(function () {
+  if (!('ResizeObserver' in window)) return;
+  var ro, timer;
+  function release() { if (ro) ro.disconnect(); ro = null; clearTimeout(timer); }
+  function hold() {
+    release();
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if (!el) return;
+    var first = true;
+    ro = new ResizeObserver(function () { if (first) { first = false; return; } el.scrollIntoView({ behavior: 'instant', block: 'start' }); });
+    ro.observe(document.body);
+    timer = setTimeout(release, 12000);
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, release, { passive: true }); });
+  document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) setTimeout(hold, 0); });
+  addEventListener('hashchange', hold);
+  hold();
+})();

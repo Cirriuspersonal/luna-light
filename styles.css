@@ -179,7 +179,6 @@ section.wrap { padding: 96px 28px; }
 .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--sand); border-color: var(--sand-dark); }
 .contact-form button { justify-self: center; cursor: pointer; min-width: 200px; }
 .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-section[id] { scroll-margin-top: 96px; }
 .form-status { text-align: center; color: var(--slate); margin: 0; min-height: 1.2em; }
 .contact-form button[disabled] { opacity: .7; cursor: wait; }
 .hero h1 .h1-kicker { display: block; font-family: "Public Sans", system-ui, sans-serif; font-size: clamp(.8rem, 1.6vw, 1rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1em; color: #fdf6ec; }
@@ -260,3 +259,24 @@ main.about { padding: 72px 0 96px; }
 .about-text > p:first-child { margin-top: 0; }
 .about-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
 @media (max-width: 860px) { main.about { padding: 40px 0 64px; } .about-pics { order: 0; } .about-text { order: 1; } }
+/* Home hero: slow drifting photos that fade into each other. Starts in site.js; without it the first photo stays still. */
+.hero { overflow: hidden; }
+.hero-slides, .hero-slides::after { position: absolute; inset: 0; }
+.hero-slides::after { content: ""; z-index: 2; background: radial-gradient(ellipse at center, rgba(20,26,34,.55) 0%, rgba(20,26,34,.42) 60%, rgba(20,26,34,.3) 100%); }
+.hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.hero-slides img.on { opacity: 1; z-index: 1; }
+.hero-slides img.out { opacity: 1; transition: none; }
+.hero-slides.go img.on, .hero-slides.go img.out { animation: drift-in 10s linear both; }
+.hero-slides.go img:nth-child(even).on, .hero-slides.go img:nth-child(even).out { animation-name: drift-across; }
+.hero-slides.paused img { animation-play-state: paused !important; }
+@keyframes drift-in { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes drift-across { from { transform: scale(1.12) translateX(2.5%); } to { transform: scale(1.12) translateX(-2.5%); } }
+.hero-pause { position: absolute; z-index: 3; right: 16px; bottom: 16px; width: 44px; height: 44px; padding: 11px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(20,26,34,.35); cursor: pointer; }
+.hero-pause svg { display: block; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero-pause .i-play, .hero-pause.is-paused .i-pause { display: none; }
+.hero-pause.is-paused .i-play { display: inline; }
+.hero-copy { text-shadow: 0 1px 14px rgba(20,26,34,.45); }
+.hero-copy .btn { text-shadow: none; }
+@media (max-width: 860px) { .hero:has(.hero-pause) .hero-copy { padding-top: 32px; padding-bottom: 76px; } }
+@media (max-width: 380px) { .btn { padding-left: 16px; padding-right: 16px; letter-spacing: .06em; max-width: 100%; }  .masthead .mast-nav .btn { padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 340px) { .masthead .logo svg { display: none; } .masthead .logo-name { font-size: .92rem; letter-spacing: .08em; } }
