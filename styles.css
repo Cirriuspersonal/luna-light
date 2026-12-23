@@ -239,3 +239,5 @@ section[id] { scroll-margin-top: 96px; }
 @media (max-width: 520px) { .mast-nav .wide { display: none; } }
 .masthead .btn, .logo-sub { white-space: nowrap; }
 @media (max-width: 1240px) { .mast-nav .wide { display: none; } .menu { gap: 20px; margin-right: 20px; } .mast-nav { gap: 10px; } .mast-nav .btn { padding: 12px 20px; } }
+.policy img { height: auto; }
+.policy .wrap > img { margin-bottom: 1.2em; }
