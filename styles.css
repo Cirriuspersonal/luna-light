@@ -251,7 +251,7 @@ section[id] { scroll-margin-top: 96px; }
 .about-in p { font-size: 1.08rem; }
 .about-in .about-welcome { font-family: var(--display); font-size: 1.5rem; line-height: 1.3; margin: 1.2em 0 .3em; }
 .about-in .about-sign { color: var(--muted); margin: 0; }
-.about-pics { display: grid; gap: 16px; }
+.about-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .about-pics img { width: 100%; height: auto; border-radius: 2px; }
-.about-pics img + img { width: 68%; justify-self: end; }
-@media (max-width: 860px) { .about-in { grid-template-columns: 1fr; gap: 32px; } .about-pics { grid-template-columns: 1fr 1fr; gap: 12px; } .about-pics img, .about-pics img + img { width: 100%; aspect-ratio: 1; object-fit: cover; } }
+.about-pics img:first-child { grid-column: 1 / -1; }
+@media (max-width: 860px) { .about-in { grid-template-columns: 1fr; gap: 32px; } }
