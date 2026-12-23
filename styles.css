@@ -183,3 +183,9 @@ section[id] { scroll-margin-top: 96px; }
 .form-status { text-align: center; color: var(--slate); margin: 0; min-height: 1.2em; }
 .contact-form button[disabled] { opacity: .7; cursor: wait; }
 .hero h1 .h1-kicker { display: block; font-family: "Public Sans", system-ui, sans-serif; font-size: clamp(.8rem, 1.6vw, 1rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1em; color: #fdf6ec; }
+.table-wrap { overflow-x: auto; margin: 1em 0 1.4em; }
+.compare { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.compare th { font-weight: 600; }
+.compare td:first-child { font-weight: 600; white-space: nowrap; }
+.policy .faq { padding: 0; margin-top: 2.4em; }
