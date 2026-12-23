@@ -287,3 +287,12 @@ main.about { padding: 72px 0 96px; }
 @media (max-width: 1480px) { .masthead .btn .wide { display: none; } }
 @media (max-width: 1400px) { .mail span { display: none; } .mail { min-width: 44px; justify-content: center; margin-left: 12px; } }
 @media (max-width: 860px) { .mail { display: none; } }
+/* Boat launch map and options */
+#launch { font-size: 1.5rem; margin-top: 1.4em; }
+.launch-map { margin: 1.4em 0; }
+.launch-map img { width: 100%; border-radius: 2px; border: 1px solid var(--line); }
+.launch-map figcaption { font-size: .88rem; color: var(--muted); margin-top: .6em; }
+.launches { list-style: none; margin: 0 0 1.4em; padding: 0; counter-reset: l; }
+.launches li { position: relative; counter-increment: l; padding-left: 50px; margin-bottom: 1.2em; }
+.launches li::before { content: counter(l); position: absolute; left: 0; top: 1px; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700; line-height: 34px; text-align: center; }
+.launches .l1::before { background: #1f8a4c; } .launches .l2::before { background: #1f5fd0; } .launches .l3::before { background: #d9640a; }
