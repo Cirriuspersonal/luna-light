@@ -189,3 +189,8 @@ section[id] { scroll-margin-top: 96px; }
 .compare th { font-weight: 600; }
 .compare td:first-child { font-weight: 600; white-space: nowrap; }
 .policy .faq { padding: 0; margin-top: 2.4em; }
+@media (max-width: 640px) {
+  .btn-lg { white-space: normal; padding: 16px 20px; }
+  .compare td:first-child { white-space: normal; width: 34%; }
+  .compare th, .compare td { padding: 10px 6px; }
+}
